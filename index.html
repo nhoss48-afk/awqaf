@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awqaf - Impact of Waqf Calculator</title>
+    <style>
+        :root {
+            --primary-color: #006b54; /* Deep green */
+            --secondary-color: #d4af37; /* Gold */
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .calculator-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            border-top: 5px solid var(--primary-color);
+        }
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #004d3c;
+        }
+        .results {
+            margin-top: 30px;
+            display: none; /* Hidden until calculated */
+            animation: fadeIn 0.5s ease-in;
+        }
+        .impact-metric {
+            background: #f0f7f5;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .impact-metric h4 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+        }
+        .impact-metric p {
+            margin: 0;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>Impact of Waqf</h2>
+    <p class="subtitle">See how your endowment grows to support minors over time.</p>
+
+    <div class="form-group">
+        <label for="waqfAmount">Initial Waqf Endowment (AED)</label>
+        <input type="number" id="waqfAmount" placeholder="e.g., 50000" min="1000">
+    </div>
+
+    <div class="form-group">
+        <label for="duration">Impact Timeline</label>
+        <select id="duration">
+            <option value="5">5 Years</option>
+            <option value="10">10 Years</option>
+            <option value="20">20 Years</option>
+        </select>
+    </div>
+
+    <button onclick="calculateImpact()">Calculate Impact</button>
+
+    <div class="results" id="resultsSection">
+        <h3 style="text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px;">Your Generational Impact</h3>
+        
+        <div class="impact-metric">
+            <h4>Total Endowment Value Generated</h4>
+            <p id="totalValue">AED 0</p>
+        </div>
+        
+        <div class="impact-metric">
+            <h4>📚 Educational Support</h4>
+            <p id="educationImpact">0 Semesters Funded</p>
+        </div>
+
+        <div class="impact-metric">
+            <h4>🏥 Healthcare Coverage</h4>
+            <p id="healthImpact">0 Comprehensive Checkups</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateImpact() {
+        // Get user inputs
+        const amount = parseFloat(document.getElementById('waqfAmount').value);
+        const years = parseInt(document.getElementById('duration').value);
+
+        if (isNaN(amount) || amount <= 0) {
+            alert("Please enter a valid Waqf amount.");
+            return;
+        }
+
+        // Assumptions for the prototype
+        const expectedAnnualReturnRate = 0.06; // 6% assumed annual yield from the Waqf asset
+        const costPerSemester = 2500; // Assumed AED cost
+        const costPerHealthCheck = 500; // Assumed AED cost
+
+        // Calculate compound yield (The actual money generated to spend on minors, keeping principal intact)
+        let totalYield = 0;
+        let currentPrincipal = amount;
+
+        for (let i = 0; i < years; i++) {
+ 
